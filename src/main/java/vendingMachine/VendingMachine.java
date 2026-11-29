@@ -9,6 +9,8 @@ public class VendingMachine {
     private final Map<String, Snack> snacks;
     private Snack selectedSnack;
     private double insertedMoney;
+    private SnackDispenseHandler snackDispenser;
+    private double lastReturnedMoney;
 
     public VendingMachine() {
         snacks = new HashMap<>();
@@ -38,6 +40,7 @@ public class VendingMachine {
 
     public void setSelectedSnack(Snack snack) {
         selectedSnack = snack;
+        lastReturnedMoney = 0;
     }
 
     public double getInsertedMoney() {
@@ -64,5 +67,25 @@ public class VendingMachine {
 
     public void dispenseSnack() {
         currentState.dispenseSnack();
+    }
+
+    public void setSnackDispenser(SnackDispenseHandler snackDispenser) {
+        this.snackDispenser = snackDispenser;
+    }
+
+    public SnackDispenseHandler getSnackDispenser() {
+        return snackDispenser;
+    }
+
+    public double getLastReturnedMoney() {
+        return lastReturnedMoney;
+    }
+
+    public void returnMoney(double amount) {
+        lastReturnedMoney = amount;
+
+        if (amount > 0) {
+            System.out.printf("Money returned: $%.2f%n", amount);
+        }
     }
 }
